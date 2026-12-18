@@ -1,0 +1,355 @@
+{
+  "uid": "upp-currency",
+  "title": "Currency parser performance",
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "refresh": "5s",
+  "time": {
+    "from": "now-15m",
+    "to": "now"
+  },
+  "panels": [
+    {
+      "id": 1,
+      "type": "timeseries",
+      "title": "HTTP throughput",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "upp-prometheus"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 0
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "rps"
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (variant) (rate(http_server_requests_seconds_count{job=\"currency\",uri=\"/answer\"}[30s]))",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "upp-prometheus"
+          },
+          "legendFormat": "{{variant}} {{result}}"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "type": "timeseries",
+      "title": "HTTP p95",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "upp-prometheus"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 0
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s"
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "histogram_quantile(0.95, sum by (le, variant) (rate(http_server_requests_seconds_bucket{job=\"currency\",uri=\"/answer\"}[30s])))",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "upp-prometheus"
+          },
+          "legendFormat": "{{variant}} {{result}}"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "type": "timeseries",
+      "title": "HTTP errors",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "upp-prometheus"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "rps"
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (variant) (rate(http_server_requests_seconds_count{job=\"currency\",status=~\"4..|5..\"}[30s]))",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "upp-prometheus"
+          },
+          "legendFormat": "{{variant}} {{result}}"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "type": "timeseries",
+      "title": "Heap used",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "upp-prometheus"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "bytes"
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (variant) (jvm_memory_used_bytes{job=\"currency\",area=\"heap\"})",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "upp-prometheus"
+          },
+          "legendFormat": "{{variant}} {{result}}"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "type": "timeseries",
+      "title": "GC pauses",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "upp-prometheus"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 16
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ops"
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (variant) (rate(jvm_gc_pause_seconds_count{job=\"currency\"}[30s]))",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "upp-prometheus"
+          },
+          "legendFormat": "{{variant}} {{result}}"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "type": "timeseries",
+      "title": "Parse outcomes",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "upp-prometheus"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 16
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (variant, result) (currency_parse_attempts_total{job=\"currency\"})",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "upp-prometheus"
+          },
+          "legendFormat": "{{variant}} {{result}}"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "type": "timeseries",
+      "title": "Rows written",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "upp-prometheus"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 24
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (variant) (currency_records_written_total{job=\"currency\"})",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "upp-prometheus"
+          },
+          "legendFormat": "{{variant}} {{result}}"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "type": "timeseries",
+      "title": "Parse p95",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "upp-prometheus"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 24
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s"
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "histogram_quantile(0.95, sum by (le,variant) (rate(currency_parse_duration_seconds_bucket{job=\"currency\"}[30s])))",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "upp-prometheus"
+          },
+          "legendFormat": "{{variant}} {{result}}"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "type": "timeseries",
+      "title": "Process CPU",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "upp-prometheus"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 32
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit"
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "max by (variant) (process_cpu_usage{job=\"currency\"})",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "upp-prometheus"
+          },
+          "legendFormat": "{{variant}}"
+        }
+      ]
+    }
+  ]
+}

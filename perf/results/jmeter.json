@@ -1,0 +1,154 @@
+{
+  "environment": {
+    "os": "Windows-10-10.0.19045-SP0",
+    "logical_cpus": 8,
+    "jvm": "openjdk version \"17.0.21\" 2026-10-20 LTS\nOpenJDK Runtime Environment Corretto-17.0.21.0.10 (build 17.0.21+10-LTS)\nOpenJDK 64-Bit Server VM Corretto-17.0.21.0.10 (build 17.0.21+10-LTS, mixed mode, sharing)",
+    "jmeter": "5.6.3",
+    "xms_mb": 128,
+    "xmx_mb": 384,
+    "gc": "G1"
+  },
+  "workload": {
+    "threads": 8,
+    "loops": 350,
+    "warmup_loops_per_thread": 60,
+    "existing_rows": 10000,
+    "route": "/answer?code=USD&date=2026-10-21",
+    "interval_ms": 0,
+    "tracing": false
+  },
+  "runs": [
+    {
+      "requests": 2800,
+      "errors": 0,
+      "first_unix_ms": 1797604045030,
+      "last_unix_ms": 1797604050694,
+      "duration_s": 5.664,
+      "throughput_rps": 494.35,
+      "mean_ms": 15.0,
+      "p50_ms": 10,
+      "p95_ms": 43,
+      "p99_ms": 86,
+      "min_ms": 4,
+      "max_ms": 256,
+      "mode": "baseline",
+      "run": 1,
+      "actuator_excerpt": [
+        "http_server_requests_seconds_count{application=\"currency-rate-parser\",error=\"none\",exception=\"none\",method=\"GET\",outcome=\"SUCCESS\",status=\"200\",uri=\"/answer\"} 3281",
+        "http_server_requests_seconds_sum{application=\"currency-rate-parser\",error=\"none\",exception=\"none\",method=\"GET\",outcome=\"SUCCESS\",status=\"200\",uri=\"/answer\"} 44.0406292",
+        "jvm_gc_memory_allocated_bytes_total{application=\"currency-rate-parser\"} 3.972005752E9",
+        "jvm_gc_pause_seconds_count{action=\"end of minor GC\",application=\"currency-rate-parser\",cause=\"G1 Evacuation Pause\",gc=\"G1 Young Generation\"} 55"
+      ]
+    },
+    {
+      "requests": 2800,
+      "errors": 0,
+      "first_unix_ms": 1797604074553,
+      "last_unix_ms": 1797604077284,
+      "duration_s": 2.731,
+      "throughput_rps": 1025.27,
+      "mean_ms": 6.76,
+      "p50_ms": 3,
+      "p95_ms": 24,
+      "p99_ms": 67,
+      "min_ms": 0,
+      "max_ms": 268,
+      "mode": "optimized",
+      "run": 2,
+      "actuator_excerpt": [
+        "http_server_requests_seconds_count{application=\"currency-rate-parser\",error=\"none\",exception=\"none\",method=\"GET\",outcome=\"SUCCESS\",status=\"200\",uri=\"/answer\"} 3281",
+        "http_server_requests_seconds_sum{application=\"currency-rate-parser\",error=\"none\",exception=\"none\",method=\"GET\",outcome=\"SUCCESS\",status=\"200\",uri=\"/answer\"} 13.0581902",
+        "jvm_gc_memory_allocated_bytes_total{application=\"currency-rate-parser\"} 2.87309824E8",
+        "jvm_gc_pause_seconds_count{action=\"end of minor GC\",application=\"currency-rate-parser\",cause=\"G1 Evacuation Pause\",gc=\"G1 Young Generation\"} 4"
+      ]
+    },
+    {
+      "requests": 2800,
+      "errors": 0,
+      "first_unix_ms": 1797604099426,
+      "last_unix_ms": 1797604102805,
+      "duration_s": 3.379,
+      "throughput_rps": 828.65,
+      "mean_ms": 7.58,
+      "p50_ms": 4,
+      "p95_ms": 22,
+      "p99_ms": 74,
+      "min_ms": 1,
+      "max_ms": 493,
+      "mode": "optimized",
+      "run": 3,
+      "actuator_excerpt": [
+        "http_server_requests_seconds_count{application=\"currency-rate-parser\",error=\"none\",exception=\"none\",method=\"GET\",outcome=\"SUCCESS\",status=\"200\",uri=\"/answer\"} 3281",
+        "http_server_requests_seconds_sum{application=\"currency-rate-parser\",error=\"none\",exception=\"none\",method=\"GET\",outcome=\"SUCCESS\",status=\"200\",uri=\"/answer\"} 11.4318628",
+        "jvm_gc_memory_allocated_bytes_total{application=\"currency-rate-parser\"} 2.13909504E8",
+        "jvm_gc_pause_seconds_count{action=\"end of minor GC\",application=\"currency-rate-parser\",cause=\"G1 Evacuation Pause\",gc=\"G1 Young Generation\"} 3"
+      ]
+    },
+    {
+      "requests": 2800,
+      "errors": 0,
+      "first_unix_ms": 1797604127761,
+      "last_unix_ms": 1797604133254,
+      "duration_s": 5.493,
+      "throughput_rps": 509.74,
+      "mean_ms": 14.83,
+      "p50_ms": 10,
+      "p95_ms": 47,
+      "p99_ms": 78,
+      "min_ms": 4,
+      "max_ms": 151,
+      "mode": "baseline",
+      "run": 4,
+      "actuator_excerpt": [
+        "http_server_requests_seconds_count{application=\"currency-rate-parser\",error=\"none\",exception=\"none\",method=\"GET\",outcome=\"SUCCESS\",status=\"200\",uri=\"/answer\"} 3281",
+        "http_server_requests_seconds_sum{application=\"currency-rate-parser\",error=\"none\",exception=\"none\",method=\"GET\",outcome=\"SUCCESS\",status=\"200\",uri=\"/answer\"} 44.0893297",
+        "jvm_gc_memory_allocated_bytes_total{application=\"currency-rate-parser\"} 4.013948824E9",
+        "jvm_gc_pause_seconds_count{action=\"end of minor GC\",application=\"currency-rate-parser\",cause=\"G1 Evacuation Pause\",gc=\"G1 Young Generation\"} 55"
+      ]
+    },
+    {
+      "requests": 2800,
+      "errors": 0,
+      "first_unix_ms": 1797604159235,
+      "last_unix_ms": 1797604165073,
+      "duration_s": 5.838,
+      "throughput_rps": 479.62,
+      "mean_ms": 15.62,
+      "p50_ms": 10,
+      "p95_ms": 51,
+      "p99_ms": 88,
+      "min_ms": 4,
+      "max_ms": 243,
+      "mode": "baseline",
+      "run": 5,
+      "actuator_excerpt": [
+        "http_server_requests_seconds_count{application=\"currency-rate-parser\",error=\"none\",exception=\"none\",method=\"GET\",outcome=\"SUCCESS\",status=\"200\",uri=\"/answer\"} 3281",
+        "http_server_requests_seconds_sum{application=\"currency-rate-parser\",error=\"none\",exception=\"none\",method=\"GET\",outcome=\"SUCCESS\",status=\"200\",uri=\"/answer\"} 47.8179388",
+        "jvm_gc_memory_allocated_bytes_total{application=\"currency-rate-parser\"} 4.004511592E9",
+        "jvm_gc_pause_seconds_count{action=\"end of minor GC\",application=\"currency-rate-parser\",cause=\"G1 Evacuation Pause\",gc=\"G1 Young Generation\"} 55"
+      ]
+    },
+    {
+      "requests": 2800,
+      "errors": 0,
+      "first_unix_ms": 1797604189126,
+      "last_unix_ms": 1797604192162,
+      "duration_s": 3.036,
+      "throughput_rps": 922.27,
+      "mean_ms": 7.28,
+      "p50_ms": 3,
+      "p95_ms": 24,
+      "p99_ms": 84,
+      "min_ms": 0,
+      "max_ms": 355,
+      "mode": "optimized",
+      "run": 6,
+      "actuator_excerpt": [
+        "http_server_requests_seconds_count{application=\"currency-rate-parser\",error=\"none\",exception=\"none\",method=\"GET\",outcome=\"SUCCESS\",status=\"200\",uri=\"/answer\"} 3281",
+        "http_server_requests_seconds_sum{application=\"currency-rate-parser\",error=\"none\",exception=\"none\",method=\"GET\",outcome=\"SUCCESS\",status=\"200\",uri=\"/answer\"} 15.3383955",
+        "jvm_gc_memory_allocated_bytes_total{application=\"currency-rate-parser\"} 2.90455552E8",
+        "jvm_gc_pause_seconds_count{action=\"end of minor GC\",application=\"currency-rate-parser\",cause=\"G1 Evacuation Pause\",gc=\"G1 Young Generation\"} 4"
+      ]
+    }
+  ]
+}

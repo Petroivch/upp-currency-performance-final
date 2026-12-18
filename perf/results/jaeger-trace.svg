@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="322">
+<rect width="1000" height="322" fill="#f3f6fa"/>
+<g font-family="Segoe UI, sans-serif" fill="#172333">
+<text x="30" y="34" font-size="24" font-weight="700">Distributed trace: Jaeger export</text>
+<text x="30" y="55" font-size="13">Trace d2644ffa95324e9a814b8622b8dad029 · elapsed milliseconds</text>
+<text x="30" y="98" font-size="13">currency-rate-parser: http get /answer/{date}/{code}</text>
+<rect x="440.00" y="86" width="500.00" height="16" rx="3" fill="#17689e"/>
+<text x="30" y="128" font-size="13">currency-rate-parser: currency.import</text>
+<rect x="557.00" y="116" width="340.15" height="16" rx="3" fill="#17689e"/>
+<text x="30" y="158" font-size="13">currency-rate-parser: currency.fetch</text>
+<rect x="558.43" y="146" width="267.88" height="16" rx="3" fill="#17689e"/>
+<text x="30" y="188" font-size="13">currency-rate-parser: http get</text>
+<rect x="574.46" y="176" width="251.78" height="16" rx="3" fill="#17689e"/>
+<text x="30" y="218" font-size="13">currency-source: http get /archive/{year}/{month}/{day}/daily_json.js</text>
+<rect x="732.26" y="206" width="54.39" height="16" rx="3" fill="#bf5d28"/>
+<text x="30" y="248" font-size="13">currency-rate-parser: currency.parse</text>
+<rect x="828.93" y="236" width="28.11" height="16" rx="3" fill="#17689e"/>
+<text x="30" y="278" font-size="13">currency-rate-parser: currency.persist</text>
+<rect x="858.16" y="266" width="38.33" height="16" rx="3" fill="#17689e"/>
+</g></svg>

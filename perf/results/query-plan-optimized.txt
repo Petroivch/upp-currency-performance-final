@@ -1,0 +1,16 @@
+mode=optimized
+SELECT
+    "ID",
+    "CODE",
+    "NAME",
+    "RATE",
+    "DAY_CHANGE",
+    "RATE_DATE"
+FROM "PUBLIC"."CURRENCY_RATES"
+    /* PUBLIC.UQ_CURRENCY_DATE_CODE: CODE = ?1
+        AND RATE_DATE = ?2
+     */
+    /* scanCount: 2 */
+WHERE ("CODE" = ?1)
+    AND ("RATE_DATE" = ?2)
+ORDER BY 6, 1

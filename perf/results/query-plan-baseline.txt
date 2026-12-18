@@ -1,0 +1,11 @@
+mode=baseline
+SELECT
+    "ID",
+    "CODE",
+    "NAME",
+    "RATE",
+    "DAY_CHANGE",
+    "RATE_DATE"
+FROM "PUBLIC"."CURRENCY_RATES"
+    /* PUBLIC.CURRENCY_RATES.tableScan */
+    /* scanCount: 10001 */

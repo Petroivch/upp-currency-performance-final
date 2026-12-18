@@ -1,0 +1,145 @@
+{
+  "tool": "JDK 17 JFR and jcmd on optimized profile",
+  "scope": "loopback fixture, separate diagnostic run, not timed JMeter rounds",
+  "fresh_dates": 90,
+  "wall_seconds_with_thread_capture": 2.39,
+  "thread_states": {
+    "RUNNABLE": 22,
+    "WAITING": 10,
+    "TIMED_WAITING": 19
+  },
+  "top_cpu_sample_frames": [
+    [
+      "jdk/internal/net/http/Http1Response.readBody",
+      2
+    ],
+    [
+      "java/lang/ref/SoftReference.get",
+      1
+    ],
+    [
+      "org/apache/catalina/core/ContainerBase.getRealm",
+      1
+    ],
+    [
+      "org/springframework/util/CollectionUtils.isEmpty",
+      1
+    ],
+    [
+      "sun/nio/cs/UTF_8$Encoder.encodeArrayLoop",
+      1
+    ],
+    [
+      "java/util/ArrayDeque.addLast",
+      1
+    ],
+    [
+      "java/util/concurrent/CopyOnWriteArrayList.toArray",
+      1
+    ],
+    [
+      "java/nio/Buffer.limit",
+      1
+    ],
+    [
+      "sun/reflect/generics/parser/SignatureParser.skipIdentifier",
+      1
+    ],
+    [
+      "java/nio/HeapByteBuffer.<init>",
+      1
+    ],
+    [
+      "org/springframework/core/MethodParameter.nestedIfOptional",
+      1
+    ],
+    [
+      "java/io/OutputStreamWriter.write",
+      1
+    ]
+  ],
+  "top_allocation_sample_weight_bytes": [
+    [
+      "[B",
+      29653744
+    ],
+    [
+      "org/apache/tomcat/util/http/parser/Host$MessageBytesReader",
+      26068560
+    ],
+    [
+      "[Ljava/util/concurrent/ConcurrentHashMap$Node;",
+      17046928
+    ],
+    [
+      "java/nio/HeapCharBuffer",
+      6060200
+    ],
+    [
+      "[C",
+      5715168
+    ],
+    [
+      "java/lang/String",
+      4162840
+    ],
+    [
+      "java/net/URL",
+      1806384
+    ],
+    [
+      "[J",
+      860840
+    ],
+    [
+      "jdk/internal/org/objectweb/asm/SymbolTable$Entry",
+      823696
+    ],
+    [
+      "java/util/LinkedHashMap",
+      792904
+    ],
+    [
+      "java/util/HashMap",
+      776848
+    ],
+    [
+      "java/net/Inet4Address",
+      760696
+    ]
+  ],
+  "gc_events": [
+    {
+      "name": "G1New",
+      "cause": "G1 Evacuation Pause",
+      "duration": "PT0.0124621S"
+    }
+  ],
+  "top_heap_classes": [
+    "18656:",
+    "1:         88467        6421088  [B (java.base@17.0.21)",
+    "2:         77067        1849608  java.lang.String (java.base@17.0.21)",
+    "3:         49109        1571488  java.util.concurrent.ConcurrentHashMap$Node (java.base@17.0.21)",
+    "4:         12645        1500520  java.lang.Class (java.base@17.0.21)",
+    "5:         16696        1469248  java.lang.reflect.Method (java.base@17.0.21)",
+    "6:         13908        1029280  [Ljava.lang.Object; (java.base@17.0.21)",
+    "7:         31410         925696  [Lorg.h2.value.Value;",
+    "8:         20900         836000  org.h2.result.Sparse",
+    "9:           548         745472  [Ljava.util.concurrent.ConcurrentHashMap$Node; (java.base@17.0.21)",
+    "10:         16821         672840  java.util.LinkedHashMap$Entry (java.base@17.0.21)",
+    "11:          8159         653456  [Ljava.util.HashMap$Node; (java.base@17.0.21)"
+  ],
+  "dump_bytes": {
+    "heap_hprof": 54182813,
+    "threads": 86544,
+    "jfr": 1003412
+  },
+  "actuator_counters": [
+    "currency_parse_attempts_total{application=\"currency-rate-parser\",result=\"failure\"} 1.0",
+    "currency_parse_attempts_total{application=\"currency-rate-parser\",result=\"success\"} 90.0",
+    "currency_records_written_total{application=\"currency-rate-parser\"} 450.0",
+    "jvm_gc_pause_seconds_count{action=\"end of major GC\",application=\"currency-rate-parser\",cause=\"Heap Dump Initiated GC\",gc=\"G1 Old Generation\"} 1",
+    "jvm_gc_pause_seconds_count{action=\"end of major GC\",application=\"currency-rate-parser\",cause=\"Heap Inspection Initiated GC\",gc=\"G1 Old Generation\"} 1",
+    "jvm_gc_pause_seconds_count{action=\"end of minor GC\",application=\"currency-rate-parser\",cause=\"G1 Evacuation Pause\",gc=\"G1 Young Generation\"} 3"
+  ]
+}

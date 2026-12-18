@@ -1,0 +1,69 @@
+{
+  "trace_id": "d2644ffa95324e9a814b8622b8dad029",
+  "endpoint": "/api/v3/traces/d2644ffa95324e9a814b8622b8dad029",
+  "spans": [
+    {
+      "service": "currency-rate-parser",
+      "operation": "http get /answer/{date}/{code}",
+      "span_id": "0d05d39a201ababd",
+      "parent_id": "1542002ee475493e",
+      "offset_ms": 0.0,
+      "end_ms": 501.171,
+      "duration_ms": 501.171
+    },
+    {
+      "service": "currency-rate-parser",
+      "operation": "currency.import",
+      "span_id": "3dea340a5297c149",
+      "parent_id": "0d05d39a201ababd",
+      "offset_ms": 117.272,
+      "end_ms": 458.217,
+      "duration_ms": 340.945
+    },
+    {
+      "service": "currency-rate-parser",
+      "operation": "currency.fetch",
+      "span_id": "92527e0b684d09b1",
+      "parent_id": "3dea340a5297c149",
+      "offset_ms": 118.706,
+      "end_ms": 387.209,
+      "duration_ms": 268.503
+    },
+    {
+      "service": "currency-rate-parser",
+      "operation": "http get",
+      "span_id": "5078a33f7171bdbc",
+      "parent_id": "92527e0b684d09b1",
+      "offset_ms": 134.779,
+      "end_ms": 387.145,
+      "duration_ms": 252.366
+    },
+    {
+      "service": "currency-source",
+      "operation": "http get /archive/{year}/{month}/{day}/daily_json.js",
+      "span_id": "f2246545b965c148",
+      "parent_id": "5078a33f7171bdbc",
+      "offset_ms": 292.94,
+      "end_ms": 347.462,
+      "duration_ms": 54.522
+    },
+    {
+      "service": "currency-rate-parser",
+      "operation": "currency.parse",
+      "span_id": "2f0878bf172b49c1",
+      "parent_id": "3dea340a5297c149",
+      "offset_ms": 389.842,
+      "end_ms": 418.013,
+      "duration_ms": 28.171
+    },
+    {
+      "service": "currency-rate-parser",
+      "operation": "currency.persist",
+      "span_id": "8705104ffaf30af9",
+      "parent_id": "3dea340a5297c149",
+      "offset_ms": 419.144,
+      "end_ms": 457.562,
+      "duration_ms": 38.418
+    }
+  ]
+}
